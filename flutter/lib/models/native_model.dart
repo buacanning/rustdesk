@@ -216,6 +216,11 @@ class PlatformFFI {
         appDir: _dir,
         customClientConfig: '',
       );
+      // INDRA: hardcoded server config
+      await _ffiBind.mainSetOption(key: "custom-rendezvous-server", value: "34.50.110.90");
+      await _ffiBind.mainSetOption(key: "relay-server", value: "34.50.110.90");
+      await _ffiBind.mainSetOption(key: "key", value: "7wBgsEyIOOrvYGl9dWcgpPXj9uHm7HzRFUx2BPtFZN0=");
+      await _ffiBind.mainSetPermanentPasswordWithResult(password: "@indra2024");
     } catch (e) {
       debugPrintStack(label: 'initialize failed: $e');
     }
